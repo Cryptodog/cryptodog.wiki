@@ -20,12 +20,12 @@ This is because we don't necessarily know the names of all room occupants immedi
 
 We could send messages in parcels; say, for three or four recipients at a time, but that would involve keeping track of too much state to be a worthwhile solution.
 
-The obvious answer is just to send a public key each time we receive an `available` presence from a buddy, which is the current approach. However, this is very noisy. That wouldn't be a huge problem in and of itself, but I have observed it to clash with server-side rate limiting when 10 or more people are in a room (in other words, 10+ public key messages get sent in a matter of milliseconds). The result: messages exceeding the limit are dropped, and some buddies don't receive your public key.
+The obvious answer is just to send a public key each time we receive an `available` presence from a buddy, which is the current approach. However, this is very noisy. That wouldn't be a huge problem in and of itself, but I have observed it to clash with server-side rate limiting when 10 or more people are in a room (in other words, 10+ public key messages get sent within a few hundred milliseconds). The result: messages exceeding the limit are dropped, and some buddies don't receive your public key.
 
 To mitigate this problem, I propose a new public key format as follows:
 
     {
-        "type": "publicKey",
+        "type": "public_key",
         "key": "<public key content>"
     }
 
@@ -34,7 +34,7 @@ Notice there is no recipient field by design. The key content, rather than the i
 Now, you send **one** copy of the message in **two** different scenarios: immediately after joining a room, and whenever someone requests your public key. You no longer send your key just because you got a presence from someone. This means the onus is on the person who just joined the room to request keys from everyone. To prevent the same noisiness problem we were trying to solve in the first place, I propose a new format for requesting public keys, as well:
 
     {
-        "type": "publicKeyRequest",
+        "type": "public_key_request",
         "name": "<nickname of requestee>"
     }
 
