@@ -1,5 +1,3 @@
-# Proposal: Public Key Exchange
-
 In this document, "current" in the context of the Cryptodog client refers to version 2.4.0 and those prior.
 
 The current format for sending a public key looks like:
