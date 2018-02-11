@@ -1,4 +1,5 @@
-In this document, "current" in the context of the Cryptodog client refers to version 2.4.0 and those prior.
+* The changes described here have been implemented in `master`.
+* In this document, "current" in the context of the Cryptodog client refers to stable versions <=2.4.0.
 
 The current format for sending a public key looks like:
 
