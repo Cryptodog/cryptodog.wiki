@@ -1,2 +1,2 @@
 * Update jQuery
-    * jquery.color.js is broken with latest version
+    * jquery.utip.js is broken with latest version
