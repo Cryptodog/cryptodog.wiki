@@ -18,7 +18,9 @@ BEX makes use of non-UTF8 messages (which are not supported and currently crash 
 
 In this context, "varint" refers to a LEB-128 unsigned integer field.
 
-This functionality can be provided by [etc](https://github.com/superp00t/etc-js).
+"varint-prefixed string" refers to a UTF-8 encoded string prefixed by its length encoded as a varint.
+
+Serialization of varints in JavaScript can be provided by this library: [etc](https://github.com/superp00t/etc-js).
 
 Each BEX message is prefixed with the magic bytes `0xBB, 0x0E, 0xFF` to separate it from a UTF-8 Cryptodog message.
 
