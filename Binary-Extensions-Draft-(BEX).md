@@ -15,7 +15,9 @@ Rather than replacing and/or modifying Multiparty and OTR, it uses them as a veh
 
 BEX makes use of non-UTF8 messages (which are not supported and currently crash Cryptodog clients) with a binary format.
 
-In this context, "varint" refers to a LEB-128 unsigned integer field. (This functionality is added by [etc](https://github.com/superp00t/etc-js) )
+In this context, "varint" refers to a LEB-128 unsigned integer field.
+
+This functionality can be provided by [etc](https://github.com/superp00t/etc-js).
 
 Each BEX message is prefixed with the magic bytes `0xBB, 0x0E, 0xFF` to separate it from a UTF-8 Cryptodog message.
 
