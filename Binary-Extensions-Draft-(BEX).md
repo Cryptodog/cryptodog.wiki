@@ -44,7 +44,14 @@ This is a message a user sends when they want to change their display color.
 
 This message's body is 3 bytes which are converted into a 6-character hexadecimal string, which is an HTML color code. For instance, a body `0xAA, 0xBB, 0xCC` means the HTML color #AABBCC.
 
-- 2: composing notification
+- 2: change status
+
+This message transmits a change in a user's status. The body is a varint-prefixed string that should use the values:
+
+- away
+- online
+
+- 3: composing notification
 
 This is a message a user sends when they want to notify a peer that they are currently composing a text message.
 
@@ -124,7 +131,7 @@ Once completed, you can send a BEX submessage like this:
  header:              file attachment (5).
  fileEncryptionKey:   (your 32-byte key)
  fileEncryptionNonce: (your 24-byte nonce)
- fileMIME:            (your file's mime type)
+ fileMIME:            (your file's mime type as a varint-prefixed string)
  fileID:              (the UUID you recieved from the server in binary form)
 ```
 
