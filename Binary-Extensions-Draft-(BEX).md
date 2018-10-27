@@ -3,7 +3,7 @@ BEX is a format designed to add additional functionality to Cryptodog.
 
 Rather than replacing and/or modifying Multiparty and OTR, it uses them as a vehicle for the transmission of BEX metadata.
 
-** This draft has not yet been finalized. Feel free to offer suggestions, concerns and comments to improve it. **
+__ This draft has not yet been finalized. Feel free to offer suggestions, concerns and comments to improve it. __
 
 ## Format
 
