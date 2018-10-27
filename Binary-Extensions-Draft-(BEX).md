@@ -114,5 +114,25 @@ If the number of bytes received by the server did not match the ciphertext lengt
 
 If the server has run out of disk space and was unable to free any up, OR if the server is malfunctioning.
 
-Once completed, you can send a BEX submessage with the header `file attachment` (5).
+Once completed, you can send a BEX submessage like this:
 
+```
+ header:              file attachment (5).
+ fileEncryptionKey:   (your 32-byte key)
+ fileEncryptionNonce: (your 24-byte nonce)
+ fileMIME:            (your file's mime type)
+ fileID:              (the UUID you recieved from the server in binary form)
+```
+
+### Receiving Attachments
+
+Once you receive a BEX file attachment submessage,
+
+You can request the Attachment Server like so:
+
+`GET /files/{fileID UUID in text representation}`
+
+If the response code is 200 OK, it will have the complete attachment's ciphertext. You can decrypt it using the NaCl secretbox cryptosystem and fields provided in the BEX submessage.
+
+If the response code is 404 Not Found, the file has been deleted by the server to save disk space.
+```
