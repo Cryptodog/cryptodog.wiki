@@ -84,6 +84,8 @@ This message has no body.
 
 # File Attachments
 
+_A reference Go implementation of a BEX Attachment Server can be found here: [bex-attachment-server](https://github.com/Cryptodog/bex-attachment-server)_
+
 To send a file, a user must first load it and determine its MIME type.
 
 Then, generate a 24-byte random nonce and a random 32-byte key.
