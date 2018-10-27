@@ -46,10 +46,7 @@ This message's body is 3 bytes which are converted into a 6-character hexadecima
 
 - 2: change status
 
-This message transmits a change in a user's status. The body is a varint-prefixed string that should use the values:
-
-- away
-- online
+This message transmits a change in a user's status. The body is a varint-prefixed string. `e.g. away, online`
 
 - 3: composing notification
 
