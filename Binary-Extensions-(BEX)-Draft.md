@@ -82,7 +82,7 @@ This message provides a special method for sending typed UTF-8 strings through B
 
 - 7: i am a bot
 
-This message should be sent by bots to signify that they are bots, so users that do not like viewing automated messages can opt out of conversing with them.
+This message should be sent by bots to signify that they are bots, so users that do not like viewing automated messages can opt out of conversing with them. Also, this helps bots avoid interpreting messages from other bots as commands, leading to an infinite cycle of request and reply.
 
 This message has no body.
 
