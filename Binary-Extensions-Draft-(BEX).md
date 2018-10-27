@@ -90,7 +90,7 @@ Use the NaCl secretbox cryptosystem to seal the file data with the key and nonce
 
 Then, make a request to a BEX Attachment Server. Any Cryptodog conversation MUST have the same BEX Attachment Server URL to work.
 
-Make a POST request to {Server URL}/upload?cl={the length of the encrypted ciphertext}
+Make a POST request to `{Server URL}/upload?cl={the length of the encrypted ciphertext}`
 
 with the ciphertext as the request body.
 
