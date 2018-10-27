@@ -11,6 +11,7 @@ Rather than replacing and/or modifying Multiparty and OTR, it uses them as a veh
 [ 4-? ] Submessage count (varint)
  [ ? + 0 ] Submessage header (varint)
  [ ? + ? ] Submessage data (length of header type)
+```
 
 BEX makes use of non-UTF8 messages (which are not supported and currently crash Cryptodog clients) with a binary format.
 
