@@ -56,7 +56,7 @@ This message has no body.
 
 - 5: file attachment
 
-This message is sent when a user has uploaded a file ciphertext successfully to a BEX Attachment Server. (Refer to #FileAttachment to learn how to use this)
+This message is sent when a user has uploaded a file ciphertext successfully to a BEX Attachment Server. (Refer to [File Attachments](#file-attachments) to learn how to use this)
 
 This message's body is as follows:
 ```
@@ -80,3 +80,4 @@ This message should be sent by bots to signify that they are bots, so users that
 
 This message has no body.
 
+# File Attachments
