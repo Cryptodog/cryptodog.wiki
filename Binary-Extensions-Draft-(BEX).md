@@ -81,3 +81,38 @@ This message should be sent by bots to signify that they are bots, so users that
 This message has no body.
 
 # File Attachments
+
+To send a file, a user must first load it and determine its MIME type.
+
+Then, generate a 24-byte random nonce and a random 32-byte key.
+
+Use the NaCl secretbox cryptosystem to seal the file data with the key and nonce.
+
+Then, make a request to a BEX Attachment Server. Any Cryptodog conversation MUST have the same BEX Attachment Server URL to work.
+
+Make a POST request to {Server URL}/upload?cl={the length of the encrypted ciphertext}
+
+with the ciphertext as the request body.
+
+If the upload was a success, the server will reply with 200 Status OK and a 16-byte UUID as the response.
+
+The server may respond with the following HTTP status codes:
+
+- 400 Bad Request
+
+If your request was malformed.
+
+- 429 Too Many Requests
+
+If your IP has sent too many requests recently.
+
+- 409 Conflict
+
+If the number of bytes received by the server did not match the ciphertext length URL parameter `cl` in the request.
+
+- 500 Internal Server Error
+
+If the server has run out of disk space and was unable to free any up, OR if the server is malfunctioning.
+
+Once completed, you can send a BEX submessage with the header `file attachment` (5).
+
