@@ -16,6 +16,8 @@ _This draft has not yet been finalized. Feel free to offer suggestions, concerns
 
 BEX makes use of non-UTF8 messages (which are not supported and currently crash Cryptodog clients) with a binary format.
 
+**_Other than saving a few bytes of ciphertext, why should we use a binary format instead of JSON messages, which are already used for other things? -GH_**
+
 In this context, "varint" refers to a LEB-128 unsigned integer field.
 
 "varint-prefixed string" refers to a UTF-8 encoded string prefixed by its length encoded as a varint.
@@ -47,6 +49,8 @@ This message's body is 3 bytes which are converted into a 6-character hexadecima
 - 2: change status
 
 This message transmits a change in a user's status. The body is a varint-prefixed string. `e.g. away, online`
+
+**_If we're trying to save bytes, why not just use a 0 or 1 bit, since there are only 2 states? -GH_**
 
 - 3: composing notification
 
@@ -117,6 +121,8 @@ If your IP has sent too many requests recently.
 - 409 Conflict
 
 If the number of bytes received by the server did not match the ciphertext length URL parameter `cl` in the request.
+
+**_What's the point of that parameter? HTTP already has `Content-Length` as a header, which should be sent with any POST upload. -GH_**
 
 - 500 Internal Server Error
 
