@@ -20,7 +20,7 @@ BEX makes use of non-UTF8 messages (which are not supported and currently crash 
 
 **_By using a binary format, we can retain compatibility with the existing messaging system. Also, using JSON messages can lead to users being misled into entering potentially malicious JSON metadata into the message field. -JA_**
 
-In this context, "varint" refers to a LEB-128 unsigned integer field.
+In this document, "varint" refers to a LEB-128 unsigned integer field.
 
 "varint-prefixed string" refers to a UTF-8 encoded string prefixed by its length encoded as a varint.
 
