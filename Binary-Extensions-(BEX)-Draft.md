@@ -54,6 +54,8 @@ This message transmits a change in a user's status. The body is a varint-prefixe
 
 **_If we're trying to save bytes, why not just use a 0 or 1 bit, since there are only 2 states? -GH_**
 
+**_This makes sense. XMPP allows for a multitude of statuses, whereas Cryptodog only has two states. -JA_**
+
 - 3: composing notification
 
 This is a message a user sends when they want to notify a peer that they are currently composing a text message.
