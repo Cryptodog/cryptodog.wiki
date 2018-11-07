@@ -3,6 +3,8 @@ BEX is a format designed to add additional functionality to Cryptodog.
 
 Rather than replacing and/or modifying Multiparty and OTR, it uses them as a vehicle for the transmission of BEX metadata.
 
+This is useful because many critical Cryptodog functions are _unencrypted_ and expose metadata to passive network observers.
+
 _This draft has not yet been finalized. Feel free to offer suggestions, concerns and comments to improve it._
 
 ## Format
@@ -54,7 +56,7 @@ This message transmits a change in a user's status. The body is a varint-prefixe
 
 **_If we're trying to save bytes, why not just use a 0 or 1 bit, since there are only 2 states? -GH_**
 
-**_This makes sense. XMPP allows for a multitude of statuses, whereas Cryptodog only assumes a user is of one or two states. Cryptodog should still send "online" XMPP statuses (as it appears to break connectivity to disable this), while a user clicking an away/online button should trigger the transmission of the away/online bit state through BEX, changing the UI states of the user's peers. -JA_** 
+**_This makes sense. XMPP allows for a multitude of statuses, whereas Cryptodog only assumes a user is of one or two states. Cryptodog should still send "online" XMPP statuses (as it appears to break connectivity to disable this), while only a user clicking an away/online button should trigger the transmission of the away/online bit state through BEX, changing the UI states of the user's peers. -JA_** 
 
 - 3: composing notification
 
