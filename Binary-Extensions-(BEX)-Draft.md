@@ -30,7 +30,7 @@ Serialization of varints in JavaScript can be provided by this library: [etc](ht
 
 Each BEX message is prefixed with the "magic" bytes `0xBB, 0x0E, 0xFF` to separate it from a UTF-8 Cryptodog message.
 
-Then, a message contains a header describing how many sub-messages it contains.
+Then, a message contains a length varint describing how many sub-messages it contains.
 
 What follows is the submessages. Each submessage contains a header varint.
 
