@@ -1,5 +1,5 @@
 
-BEX is a format designed to add additional functionality to Cryptodog.
+BEX is a proposed format designed to add additional functionality to Cryptodog.
 
 Rather than replacing and/or modifying Multiparty and OTR, it uses them as a vehicle for the transmission of BEX metadata.
 
