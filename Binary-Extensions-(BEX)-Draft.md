@@ -14,11 +14,11 @@ _This draft has not yet been finalized. Feel free to offer suggestions, concerns
  [ ? + ? ] Submessage data (length of header type)
 ```
 
-BEX makes use of non-UTF8 messages (which are not supported and currently crash Cryptodog clients) with a binary format.
+BEX makes use of non-UTF8 binary messages (which are currently ignored by Cryptodog clients) to transmit metadata.
 
 **_Other than saving a few bytes of ciphertext, why should we use a binary format instead of JSON messages, which are already used for other things? -GH_**
 
-**_By using a binary format, we can retain compatibility with the existing messaging system. Also, using JSON messages can lead to users being misled into entering potentially malicious JSON metadata into the message field. -JA_**
+**_By using a binary format, we can retain compatibility with the existing messaging system which ignores non-UTF8 messages. Also, using JSON messages can lead to users being misled into entering potentially malicious JSON metadata into the message field (browsers prevent copy-pasting binary strings) -JA_**
 
 In this document, "varint" refers to a LEB-128 unsigned integer field.
 
