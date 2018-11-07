@@ -26,13 +26,13 @@ In this context, "varint" refers to a LEB-128 unsigned integer field.
 
 Serialization of varints in JavaScript can be provided by this library: [etc](https://github.com/superp00t/etc-js).
 
-Each BEX message is prefixed with the magic bytes `0xBB, 0x0E, 0xFF` to separate it from a UTF-8 Cryptodog message.
+Each BEX message is prefixed with the "magic" bytes `0xBB, 0x0E, 0xFF` to separate it from a UTF-8 Cryptodog message.
 
 Then, a message contains a header describing how many sub-messages it contains.
 
 What follows is the sub-messages. Each submessage contains a header varint.
 
-The value of this header determines the content of the submessage type.
+The value of this header determines the length of the submessage body's.
 
 ## Submessage Types
 
