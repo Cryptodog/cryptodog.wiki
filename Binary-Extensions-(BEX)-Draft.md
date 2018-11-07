@@ -30,9 +30,9 @@ Each BEX message is prefixed with the "magic" bytes `0xBB, 0x0E, 0xFF` to separa
 
 Then, a message contains a header describing how many sub-messages it contains.
 
-What follows is the sub-messages. Each submessage contains a header varint.
+What follows is the submessages. Each submessage contains a header varint.
 
-The value of this header determines the length of the submessage body's.
+The value of this header determines the length of the submessage's body.
 
 ## Submessage Types
 
@@ -54,7 +54,7 @@ This message transmits a change in a user's status. The body is a varint-prefixe
 
 **_If we're trying to save bytes, why not just use a 0 or 1 bit, since there are only 2 states? -GH_**
 
-**_This makes sense. XMPP allows for a multitude of statuses, whereas Cryptodog only has two states. -JA_**
+**_This makes sense. XMPP allows for a multitude of statuses, whereas Cryptodog only has two states. Cryptodog should still send "online" XMPP statuses (as it appears to break connectivity to disable this), while a user clicking an away/online button should trigger the transmission of the away/online bit state through BEX, changing the UI states of the user's peers. -JA_** 
 
 - 3: composing notification
 
