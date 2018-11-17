@@ -125,7 +125,7 @@ A moderator sends this message to tell their peers to remove all disconnected/bo
 
 This message has no body.
 
-- 12: Set moderation table
+- 13: Set moderation table
 
 A moderator can send this message to update a moderation table in their peer's clients.
 
@@ -135,7 +135,7 @@ A moderator can send this message to update a moderation table in their peer's c
  [? - ?] Table values (varint-prefixed string)
 ```
 
-- 13: Set lockdown level
+- 14: Set lockdown level
 
 A moderator can send this message to tell their peers' clients how to respond to unauthorized users.
 
