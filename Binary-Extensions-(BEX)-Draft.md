@@ -129,7 +129,11 @@ This message has no body.
 
 A moderator can send this message to update a moderation table in their peer's clients.
 
-This message's body is a length varint, followed by an array of varint-prefixed strings.
+```
+[0 - ?] Table key    (varint-prefixed string)
+[? - ?] Table length (varint)
+ [? - ?] Table values (varint-prefixed string)
+```
 
 - 13: Set lockdown level
 
