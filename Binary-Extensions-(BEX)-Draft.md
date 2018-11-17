@@ -103,18 +103,68 @@ This message has no body.
 
 - 9:  online status
 
-A user sends this message to signify they are available to chat with.
+A user sends this message to signal they are available to chat with.
 
 This message has no body.
 
 - 10:  away status
 
-A user sends this message to signify they are unavailable to chat with.
+A user sends this message to signal they are unavailable to chat with.
 
 This message has no body.
 
-- 11: elected as mod
+- 11: elected as moderator
 
+A user sends this message to signal they are now listening to a user's moderation commands.
+
+This message's body is the nickname of the user that is now a moderator.
+
+- 12: Remove dead users
+
+A moderator sends this message to tell their peers to remove all disconnected/borked users from view.
+
+This message has no body.
+
+- 12: Set moderation table
+
+A moderator can send this message to update a moderation table in their peer's clients.
+
+This message's body is a length varint, followed by an array of varint-prefixed strings.
+
+- 13: Set lockdown level
+
+A moderator can send this message to tell their peers' clients how to respond to unauthorized users.
+
+If this message's body varint value is 0, nothing happens. If 1, only known buddies are displayed.
+
+- 30: WebRTC ICE Candidate
+
+This message is used as a vehicle for WebRTC signaling data.
+
+```
+[0 - ?] Target user's nickname (varint-prefixed string)
+[? - ?] ICE Candidate data (varint-prefixed string)
+[? - ?] SDP MLine Index (varint)
+[? - ?] SDP MID (varint-prefixed string)
+```
+
+- 31: WebRTC SDP Offer
+
+This message is used to signal a request to begin a WebRTC media connection to a peer.
+
+```
+[0 - ?] Target user's nickname (varint-prefixed string)
+[? - ?] SDP Offer (varint-prefixed string)
+```
+
+- 32: WebRTC SDP Answer
+
+This message is used to signal a reply to a WebRTC SDP Offer message.
+
+```
+[0 - ?] Requesting user's nickname (varint-prefixed string)
+[? - ?] SDP Answer (varint-prefixed string)
+```
 
 # File Attachments
 
